@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { QuickAdd } from "@/components/quick-add";
 import { TransactionForm } from "@/components/transaction-form";
+import { dailyRows } from "@/lib/analytics";
 import { db } from "@/lib/db";
 import { formatMinor } from "@/lib/money";
 import { parseSlip } from "@/lib/slip";
@@ -36,7 +37,9 @@ function TodayHeader() {
       .filter((t) => t.deleted_at === null && t.kind === "expense")
       .toArray();
 
-    return rows.reduce((sum, t) => sum + t.amount_minor, 0);
+    // Same rule as the calendar: categories marked "not daily" stay out.
+    const daily = dailyRows(rows, await db.categories.toArray());
+    return daily.reduce((sum, t) => sum + t.amount_minor, 0);
   }, [], 0);
 
   return (
