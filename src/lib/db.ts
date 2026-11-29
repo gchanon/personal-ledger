@@ -31,6 +31,8 @@ export type LocalCategory = {
   kind: Kind;
   icon: string | null;
   bucket: Bucket | null;
+  /** True keeps this category off the day-level views; absent/null means counted. */
+  daily_excluded?: boolean | null;
   updated_at: string;
   deleted_at: string | null;
   dirty: 0 | 1;

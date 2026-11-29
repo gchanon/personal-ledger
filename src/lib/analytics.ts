@@ -180,6 +180,20 @@ export function dailySpend(rows: LocalTransaction[], key: MonthKey): DayCell[] {
   return cells;
 }
 
+/**
+ * Rows for the day-level views (calendar, a tapped day). Categories marked
+ * daily_excluded — a monthly skincare haul, say — would paint one day dark and
+ * hide the everyday pattern, so they drop out here but stay in every monthly
+ * total, which never goes through this.
+ */
+export function dailyRows(
+  rows: LocalTransaction[],
+  categories: LocalCategory[],
+): LocalTransaction[] {
+  const excluded = new Set(categories.filter((c) => c.daily_excluded).map((c) => c.id));
+  return rows.filter((r) => !r.category_id || !excluded.has(r.category_id));
+}
+
 /** Thai dictionary order. Plain string comparison sorts by code point instead. */
 export function byThaiName<T extends { name: string }>(rows: T[]): T[] {
   return [...rows].sort((a, b) => a.name.localeCompare(b.name, "th"));

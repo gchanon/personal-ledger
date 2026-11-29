@@ -36,7 +36,7 @@ export const LEGACY_COLUMNS: Record<string, string[]> = {
     "category_id",
     "note",
   ],
-  categories: ["name", "kind", "icon", "bucket"],
+  categories: ["name", "kind", "icon", "bucket", "daily_excluded"],
   wallets: ["name", "kind"],
   presets: [
     "label",

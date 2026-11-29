@@ -29,6 +29,7 @@ export async function addCategory(input: {
   kind: Kind;
   icon: string;
   bucket: Bucket;
+  daily_excluded: boolean;
 }): Promise<void> {
   await db.categories.add({
     id: uuidv7(),
@@ -37,6 +38,7 @@ export async function addCategory(input: {
     kind: input.kind,
     icon: input.icon,
     bucket: input.bucket,
+    daily_excluded: input.daily_excluded,
     updated_at: new Date().toISOString(),
     deleted_at: null,
     dirty: 1,
@@ -46,7 +48,7 @@ export async function addCategory(input: {
 
 export async function editCategory(
   id: string,
-  input: { name: string; icon: string; bucket: Bucket },
+  input: { name: string; icon: string; bucket: Bucket; daily_excluded: boolean },
 ): Promise<void> {
   await db.categories.update(id, {
     ...input,

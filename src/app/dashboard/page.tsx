@@ -9,6 +9,7 @@ import { CategoryBars } from "@/components/charts/category-bars";
 import { TrendLines } from "@/components/charts/trend-lines";
 import {
   currentMonthKey,
+  dailyRows,
   dailySpend,
   dayRange,
   formatDate,
@@ -47,7 +48,9 @@ export default function DashboardPage() {
   const summary = summarize(rows, month);
   const isCurrentMonth = month === currentMonthKey();
 
-  const cells = dailySpend(rows, month);
+  // Day-level views skip categories marked "not daily"; monthly ones keep them.
+  const perDay = dailyRows(rows, categories);
+  const cells = dailySpend(perDay, month);
   const selectedDate = cells.find((c) => c.day === selectedDay)?.date ?? null;
   // No day picked means the breakdown covers the whole month.
   const scope = selectedDate ? dayRange(selectedDate) : monthBounds(month);
@@ -125,7 +128,9 @@ export default function DashboardPage() {
             </button>
           )}
         </div>
-        <CategoryBars slices={spendByCategory(rows, categories, scope)} />
+        <CategoryBars
+          slices={spendByCategory(selectedDate ? perDay : rows, categories, scope)}
+        />
         {/* The chart keeps a ranked top few; everything below the fold lives
             one tap away rather than stretching the page. */}
         <Link

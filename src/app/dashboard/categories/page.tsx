@@ -8,6 +8,7 @@ import { CategoryBars } from "@/components/charts/category-bars";
 import {
   byThaiName,
   currentMonthKey,
+  dailyRows,
   dayRange,
   formatDate,
   formatMonth,
@@ -59,7 +60,13 @@ function AllCategories() {
 
   // Infinity, so nothing folds into an "อื่นๆ" row — seeing every category is
   // the whole point of this page.
-  const slices = spendByCategory(rows, categories, range, Infinity);
+  // A single day leaves out categories marked "not daily", matching the calendar.
+  const slices = spendByCategory(
+    day === null ? rows : dailyRows(rows, categories),
+    categories,
+    range,
+    Infinity,
+  );
   const total = slices.reduce((sum, s) => sum + s.total, 0);
 
   const spent = new Set(slices.map((s) => s.id));

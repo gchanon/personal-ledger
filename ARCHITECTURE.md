@@ -311,6 +311,7 @@ create policy transactions_rw on transactions
 | `0004_encryption_choice.sql` | `ledgers.encryption_mode` |
 | `0005_backfill_encryption_mode.sql` | เติมค่าให้ ledger เดิมที่เป็น NULL |
 | `0006_buckets_and_recurring.sql` | `categories.bucket` + ตาราง `recurring` |
+| `0007_daily_excluded.sql` | `categories.daily_excluded` — หมวดที่ไม่นับในปฏิทินรายวัน |
 
 > `0005` มีอยู่เพราะ `0004` เพิ่มคอลัมน์แบบ nullable แล้วปล่อย ledger เดิมเป็น `NULL`
 > ซึ่ง `sync()` ตีความว่า "ยังไม่ตั้งค่า" แล้ว**ออกก่อนถึงขั้น pull** — ผู้ใช้เดิมทุกคน

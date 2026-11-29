@@ -1,7 +1,7 @@
 // Minimal offline shell. Hand-rolled rather than pulled from a plugin: the whole
 // job is seven routes and the build's static chunks.
 
-const VERSION = "v6";
+const VERSION = "v7";
 const SHELL = `shell-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 

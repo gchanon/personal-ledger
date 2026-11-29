@@ -289,11 +289,18 @@ function CategorySection({ categories }: { categories: LocalCategory[] }) {
   const [icon, setIcon] = useState("📦");
   const [kind, setKind] = useState<Kind>("expense");
   const [bucket, setBucket] = useState<Bucket>("variable");
+  const [dailyExcluded, setDailyExcluded] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   async function create() {
     if (!name.trim()) return;
-    await addCategory({ name: name.trim(), kind, icon, bucket });
+    await addCategory({
+      name: name.trim(),
+      kind,
+      icon,
+      bucket,
+      daily_excluded: kind === "expense" && dailyExcluded,
+    });
     setName("");
     setOpen(false);
   }
@@ -334,6 +341,9 @@ function CategorySection({ categories }: { categories: LocalCategory[] }) {
             className={inputClass}
           />
           {kind === "expense" && <BucketPicker value={bucket} onChange={setBucket} />}
+          {kind === "expense" && (
+            <DailyToggle value={dailyExcluded} onChange={setDailyExcluded} />
+          )}
           <EmojiPicker value={icon} onChange={setIcon} />
           <button type="button" onClick={create} className={primaryClass}>
             เพิ่มหมวดหมู่
@@ -364,6 +374,7 @@ function CategorySection({ categories }: { categories: LocalCategory[] }) {
                       {c.kind === "expense" && (
                         <span className="block truncate text-xs text-neutral-500">
                           {BUCKET_LABEL[c.bucket ?? "variable"]}
+                          {c.daily_excluded && " · ไม่นับในรายวัน"}
                         </span>
                       )}
                     </span>
@@ -405,10 +416,16 @@ function CategoryEditor({
   const [name, setName] = useState(category.name);
   const [icon, setIcon] = useState(category.icon ?? "📦");
   const [bucket, setBucket] = useState<Bucket>(category.bucket ?? "variable");
+  const [dailyExcluded, setDailyExcluded] = useState(category.daily_excluded ?? false);
 
   async function save() {
     if (!name.trim()) return;
-    await editCategory(category.id, { name: name.trim(), icon, bucket });
+    await editCategory(category.id, {
+      name: name.trim(),
+      icon,
+      bucket,
+      daily_excluded: category.kind === "expense" && dailyExcluded,
+    });
     onDone();
   }
 
@@ -423,6 +440,9 @@ function CategoryEditor({
       {category.kind === "expense" && (
         <BucketPicker value={bucket} onChange={setBucket} />
       )}
+      {category.kind === "expense" && (
+        <DailyToggle value={dailyExcluded} onChange={setDailyExcluded} />
+      )}
       <EmojiPicker value={icon} onChange={setIcon} />
       <div className="grid grid-cols-2 gap-3">
         <button type="button" onClick={onDone} className="rounded-xl border border-neutral-200 py-2.5 text-sm dark:border-neutral-800">
@@ -433,6 +453,31 @@ function CategoryEditor({
         </button>
       </div>
     </li>
+  );
+}
+
+function DailyToggle({
+  value,
+  onChange,
+}: {
+  value: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <label className="flex items-start gap-3 text-sm">
+      <input
+        type="checkbox"
+        checked={value}
+        onChange={(e) => onChange(e.target.checked)}
+        className="mt-0.5 size-4"
+      />
+      <span>
+        ไม่นับในรายวัน
+        <span className="block text-xs text-neutral-400">
+          ไม่ขึ้นในปฏิทินใช้จ่ายรายวัน แต่ยังรวมในยอดทั้งเดือน
+        </span>
+      </span>
+    </label>
   );
 }
 
