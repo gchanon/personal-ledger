@@ -6,7 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "TZ=Asia/Bangkok node --import ./scripts/test-alias.mjs --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

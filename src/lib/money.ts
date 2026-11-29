@@ -14,7 +14,13 @@ export function formatMinor(minor: number): string {
 
 /** "80.5" -> 8050. Returns null when the input isn't a positive amount. */
 export function parseToMinor(input: string): number | null {
-  const cleaned = input.replace(/,/g, "").trim();
+  const trimmed = input.trim();
+  // A comma only ever groups thousands ("1,234.50"). Stripping it anywhere
+  // would read "1,5" as 15 baht when the user meant 1.5 — and "0,500" as 500.
+  if (trimmed.includes(",") && !/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(trimmed)) {
+    return null;
+  }
+  const cleaned = trimmed.replace(/,/g, "");
   if (!/^\d*\.?\d{0,2}$/.test(cleaned) || cleaned === "" || cleaned === ".") {
     return null;
   }
